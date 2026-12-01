@@ -1,12 +1,10 @@
 {
-  "pluginId": "penpot-mcp",
   "name": "Penpot MCP Plugin",
-  "host": "https://penpot-mcp-jet.vercel.app",
-  "code": "plugin-2.18.4.js",
-  "icon": "icon.jpg",
+  "description": "Connects the Penpot MCP server to the open design file and lets an MCP client execute tasks through the Penpot Plugin API.",
   "version": 2,
-  "scope": "global",
-  "description": "This plugin enables interaction with the Penpot MCP server",
+  "code": "plugin.js",
+  "icon": "icon.jpg",
+  "scope": "workspace",
   "permissions": [
     "user:read",
     "content:read",
