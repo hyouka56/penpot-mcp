@@ -15,9 +15,10 @@
     "bootstrap": "pnpm -r install && pnpm run build && pnpm run start",
     "bootstrap:multi-user": "pnpm -r install && pnpm run build && pnpm run start:multi-user",
     "client-setup": "node bin/client-setup.js",
-    "fmt": "prettier --write packages/",
-    "fmt:check": "prettier --check packages/",
-    "test": "pnpm -r run test"
+    "fmt": "prettier --write packages/ *.mjs",
+    "fmt:check": "prettier --check packages/ *.mjs",
+    "test": "pnpm -r run test && pnpm run test:proxy",
+    "test:proxy": "node --test plugin-assets.test.mjs"
   },
   "repository": {
     "type": "git",

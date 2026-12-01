@@ -356,3 +356,8 @@ Some of the aforementioned configuration options control these modes.
   2. Ensure release version is set correctly in package.json (call `bash scripts/set-version` to update it automatically)
   3. Create npm package: `bash scripts/pack` (creates `penpot-mcp-<version>.tgz` for publishing)
   4. Publish to npm: `npm publish penpot-mcp-<version>.tgz --access public`
+
+
+### Hosted Vercel Plugin Manifest
+
+For a hosted deployment that loads the plugin from an external URL inside a design file, use `/manifest.workspace.json`. The standard `/manifest.json` remains global for the integrated deployment. The workspace-scoped manifest works with the open design file; Penpot's global workspace-management APIs (`penpotMgmt`) are not available in this scope.

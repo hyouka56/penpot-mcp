@@ -4,20 +4,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
+import { getPluginAssetPath } from "./plugin-assets.mjs";
 
 const PORT = Number(process.env.PORT || 3000);
 const MCP_HTTP_PORT = Number(process.env.PENPOT_MCP_SERVER_PORT || 4401);
 const MCP_WS_PORT = Number(process.env.PENPOT_MCP_WEBSOCKET_PORT || 4402);
 const PLUGIN_DIST_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "packages/plugin/dist");
-const PLUGIN_FILE_PATHS = new Map([
-    ["/", "index.html"],
-    ["/index.html", "index.html"],
-    ["/manifest.json", "manifest.json"],
-    ["/plugin.js", "plugin.js"],
-    ["/plugin-2.18.4.js", "plugin.js"],
-    ["/index.js", "index.js"],
-    ["/icon.jpg", "icon.jpg"],
-]);
 const PLUGIN_MIME_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".json": "application/json; charset=utf-8",
@@ -35,20 +27,6 @@ const PLUGIN_CORS_HEADERS = {
     "access-control-allow-methods": "GET, HEAD, OPTIONS",
     "access-control-allow-headers": "*",
 };
-
-function getPluginAssetPath(pathname) {
-    const mapped = PLUGIN_FILE_PATHS.get(pathname);
-    if (mapped) return mapped;
-
-    if (pathname.startsWith("/assets/")) {
-        const name = pathname.slice("/assets/".length);
-        if (name && !name.includes("/") && /^[A-Za-z0-9._-]+$/.test(name)) {
-            return path.join("assets", name);
-        }
-    }
-
-    return null;
-}
 
 async function servePluginAsset(req, res, pathname) {
     const relativePath = getPluginAssetPath(pathname);
@@ -72,7 +50,7 @@ async function servePluginAsset(req, res, pathname) {
         res.writeHead(200, {
             "content-type": PLUGIN_MIME_TYPES[path.extname(assetPath).toLowerCase()] || "application/octet-stream",
             "cache-control":
-                relativePath === "manifest.json" || relativePath === "plugin.js"
+                relativePath.startsWith("manifest") || relativePath === "plugin.js"
                     ? "no-store, max-age=0, must-revalidate"
                     : "public, max-age=300",
             "x-content-type-options": "nosniff",
